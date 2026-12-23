@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Epilogue", sans-serif;
+  
+  --color-glass-bg: rgba(255, 255, 255, 0.1);
+  --color-glass-border: rgba(255, 255, 255, 0.2);
+  --color-glass-active: rgba(255, 255, 255, 0.15);
+  
+  --color-primary-accent: #6366f1; /* indigo-500 */
+  --color-secondary-accent: #10b981; /* emerald-500 */
+  
+  --color-background: #050505; /* True Obsidian */
+  --color-on-background: #f8fafc;
+  --color-on-surface-variant: #64748b; /* slate-500 */
+  
+  --color-error: #ef4444;
+  --color-success: #10b981;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-sans antialiased min-h-screen relative overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-glass-bg backdrop-blur-xl border border-glass-border rounded-3xl p-6 shadow-2xl;
+  }
+  
+  .glass-header {
+    @apply bg-white/5 backdrop-blur-xl border-b border-white/10;
+  }
+
+  .mesh-gradient {
+    @apply absolute pointer-events-none rounded-full blur-[120px] opacity-30;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
